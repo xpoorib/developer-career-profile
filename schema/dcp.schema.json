@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dcp.dev/schema/dcp.schema.json",
+  "title": "Developer Career Profile (DCP)",
+  "description": "Open, platform-independent, machine-readable resume standard for software developers. Draft 2020-12. This schema is the normative contract for *.dcp.json documents. See specification/data-model.md for field semantics, validation rules, and extension policy.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["format", "version", "profile", "skills", "projects", "experience", "education", "connections"],
+  "properties": {
+    "format": {
+      "const": "dcp",
+      "description": "Document format identifier. Always the string \"dcp\". Required so parsers can identify a file as a DCP document before inspecting its contents."
+    },
+    "version": {
+      "$ref": "#/$defs/semver",
+      "description": "DCP semantic version of this document. Major version MUST match the major version of the schema used to validate it. See specification/versioning.md."
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/dateTime",
+      "description": "Optional ISO 8601 date-time of the last modification of this document by its author. Used for freshness heuristics; not a synchronization timestamp."
+    },
+    "profile": { "$ref": "#/$defs/profile" },
+    "skills": {
+      "type": "array",
+      "description": "Structured skill entries. Self-reported levels are not independently verified unless a verification block is present.",
+      "items": { "$ref": "#/$defs/skill" },
+      "minItems": 0
+    },
+    "projects": {
+      "type": "array",
+      "description": "Projects the developer has built or contributed to. May be manually authored and/or synchronized from an external provider such as GitHub.",
+      "items": { "$ref": "#/$defs/project" },
+      "minItems": 0
+    },
+    "experience": {
+      "type": "array",
+      "description": "Professional experience entries (employment, contracting, freelancing, internships, etc.).",
+      "items": { "$ref": "#/$defs/experienceEntry" },
+      "minItems": 0
+    },
+    "education": {
+      "type": "array",
+      "description": "Education and formal training entries.",
+      "items": { "$ref": "#/$defs/educationEntry" },
+      "minItems": 0
+    },
+    "connections": {
+      "type": "array",
+      "description": "People the developer explicitly chooses to list as professional connections. Privacy-sensitive and strictly opt-in.",
+      "items": { "$ref": "#/$defs/connection" },
+      "minItems": 0
+    }
+  },
+
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$",
+      "description": "Semantic version (MAJOR.MINOR.PATCH) with optional pre-release and build metadata."
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "Calendar date in ISO 8601 (YYYY-MM-DD)."
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 date-time. Offsets are recommended; 'Z' denotes UTC."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Absolute URI. For resources that must be HTTP(S), see the website-integration specification."
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email address."
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A string that must contain at least one character (whitespace-only is rejected)."
+    },
+
+    "link": {
+      "type": "object",
+      "description": "A named link to an external resource (e.g. a professional profile on a platform).",
+      "additionalProperties": true,
+      "required": ["platform", "url"],
+      "properties": {
+        "platform": { "type": "string", "minLength": 1, "description": "Platform identifier, e.g. \"github\", \"linkedin\", \"mastodon\", \"bluesky\", \"x\", \"website\"." },
+        "url": { "$ref": "#/$defs/url" },
+        "label": { "type": "string", "description": "Human-readable label for the link, optional." }
+      }
+    },
+
+    "location": {
+      "type": "object",
+      "description": "Structured geographic location. All fields optional; provide at least the level of detail the author wishes to share.",
+      "additionalProperties": true,
+      "properties": {
+        "city": { "type": "string" },
+        "region": { "type": "string", "description": "State, province, or region." },
+        "country": { "type": "string", "description": "ISO 3166-1 alpha-2 country code, e.g. \"GB\"." },
+        "timezone": { "type": "string", "description": "IANA time zone name, e.g. \"Europe/London\"." },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+
+    "linkedData": {
+      "type": "object",
+      "description": "Provenance and synchronization metadata for data retrieved from an external provider. Core (manually authored) data never carries linkedData. External data MUST be marked with linkedData so consumers can distinguish core from linked data and assess freshness.",
+      "additionalProperties": true,
+      "required": ["provider", "retrievedAt", "status"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1, "description": "Data provider, e.g. \"github\", \"website\", \"gitlab\"." },
+        "source": { "$ref": "#/$defs/url", "description": "URL of the API resource or page the data was retrieved from." },
+        "retrievedAt": { "$ref": "#/$defs/dateTime", "description": "ISO 8601 date-time of retrieval." },
+        "status": {
+          "enum": ["synced", "stale", "manual", "error", "pending"],
+          "description": "Synchronization status. \"synced\" = freshly retrieved; \"stale\" = data is older than the recommended freshness window; \"manual\" = authored by the user; \"error\" = last synchronization failed; \"pending\" = scheduled but not yet retrieved."
+        },
+        "etag": { "type": "string", "description": "Entity tag from the provider, used for conditional requests and cache invalidation." },
+        "cache": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "ttlSeconds": { "type": "integer", "minimum": 0, "description": "Recommended cache lifetime in seconds." },
+            "lastChecked": { "$ref": "#/$defs/dateTime" }
+          }
+        }
+      }
+    },
+
+    "profile": {
+      "type": "object",
+      "description": "The professional profile of the developer. Only \"name\" is required; every other field is optional so minimal profiles stay simple.",
+      "additionalProperties": true,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "headline": { "type": "string", "description": "Short professional headline or tagline." },
+        "image": { "$ref": "#/$defs/url", "description": "URL to a profile image." },
+        "biography": { "type": "string", "description": "Free-form biography or summary." },
+        "location": { "$ref": "#/$defs/location" },
+        "domains": {
+          "type": "array",
+          "description": "Preferred professional/programming domains, e.g. \"distributed systems\", \"web\", \"machine learning\".",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "languages": {
+          "type": "array",
+          "description": "Human (spoken) languages. Programming languages belong in skills. Use ISO 639-1 codes or names.",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "contact": {
+          "type": "object",
+          "description": "Contact information. All fields optional; omit entirely if the author prefers not to publish contact details.",
+          "additionalProperties": true,
+          "properties": {
+            "email": { "$ref": "#/$defs/email" },
+            "phone": { "type": "string", "description": "Phone number, preferably in international E.164 format, e.g. \"+447700900000\"." },
+            "links": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/link" }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "description": "Professional links (portfolio, personal site, platform profiles).",
+          "items": { "$ref": "#/$defs/link" }
+        },
+        "linkedData": { "$ref": "#/$defs/linkedData" }
+      }
+    },
+
+    "skill": {
+      "type": "object",
+      "description": "A structured skill. Self-reported levels describe the author's own assessment and MUST NOT be treated as independently verified unless a verification block is present.",
+      "additionalProperties": true,
+      "required": ["name", "category", "level"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Stable unique identifier for this skill, used for cross-referencing." },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Skill category. Recommended values: language, framework, library, tool, platform, domain, methodology, database, devops, testing, security. Open-ended to allow extension."
+        },
+        "level": {
+          "enum": ["aware", "beginner", "intermediate", "advanced", "expert"],
+          "description": "Self-reported experience level. Not independently verified by default."
+        },
+        "years": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional approximate years of experience with this skill. Self-reported and approximate."
+        },
+        "technologies": {
+          "type": "array",
+          "description": "Related technologies or concrete tools within this skill.",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Whether this skill level has been independently verified. Defaults to false (self-reported)."
+        },
+        "verification": {
+          "type": "object",
+          "description": "Optional details about how the skill was verified. Presence implies verified:true.",
+          "additionalProperties": true,
+          "properties": {
+            "method": { "type": "string", "minLength": 1, "description": "Verification method, e.g. \"certification\", \"peer-review\", \"assessment\"." },
+            "verifiedAt": { "$ref": "#/$defs/dateTime" },
+            "verifiedBy": { "type": "string", "description": "Optional identifier of the verifying entity (not a secret)." }
+          }
+        },
+        "updatedAt": { "$ref": "#/$defs/dateTime" },
+        "linkedData": { "$ref": "#/$defs/linkedData" }
+      }
+    },
+
+    "project": {
+      "type": "object",
+      "description": "A project. Supports both manually authored entries and entries synchronized from an external repository provider.",
+      "additionalProperties": true,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Unique project identifier within the document. Required and must be unique among all projects." },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "type": "string", "description": "Project description or summary." },
+        "technologies": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Project category. Recommended values: web, mobile, desktop, library, cli, data, game, tooling, embedded, blockchain, other. Open-ended to allow extension."
+        },
+        "repository": {
+          "type": "object",
+          "description": "Source repository reference.",
+          "additionalProperties": true,
+          "properties": {
+            "url": { "$ref": "#/$defs/url", "description": "Repository URL (e.g. a GitHub web URL or API URL)." },
+            "provider": { "type": "string", "minLength": 1, "description": "Repository provider, e.g. \"github\", \"gitlab\", \"bitbucket\"." },
+            "id": { "type": "string", "description": "Provider-specific repository identifier, e.g. a GitHub node ID or full name." }
+          }
+        },
+        "demo": { "$ref": "#/$defs/url", "description": "URL to a live demo or running instance." },
+        "documentation": { "$ref": "#/$defs/url", "description": "URL to project documentation." },
+        "role": { "type": "string", "description": "Role on the project, e.g. \"owner\", \"maintainer\", \"lead\", \"contributor\"." },
+        "startDate": { "$ref": "#/$defs/date" },
+        "endDate": { "$ref": "#/$defs/date", "description": "Completion or end date. Omit while the project is ongoing." },
+        "status": {
+          "enum": ["active", "completed", "archived", "on-hold"],
+          "description": "Project status. Defaults to \"active\" when omitted."
+        },
+        "featured": { "type": "boolean", "description": "Whether this project is featured by the author." },
+        "linkedData": { "$ref": "#/$defs/linkedData" }
+      }
+    },
+
+    "experienceEntry": {
+      "type": "object",
+      "description": "A professional experience entry.",
+      "additionalProperties": true,
+      "required": ["role", "organization"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Stable unique identifier for this entry." },
+        "role": { "$ref": "#/$defs/nonEmptyString", "description": "Job title or role." },
+        "organization": { "$ref": "#/$defs/nonEmptyString", "description": "Employer, company, or organization name." },
+        "location": { "$ref": "#/$defs/location" },
+        "description": { "type": "string" },
+        "highlights": {
+          "type": "array",
+          "description": "Notable achievements or responsibilities, as short strings.",
+          "items": { "type": "string" }
+        },
+        "technologies": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "type": {
+          "enum": ["full-time", "part-time", "contract", "freelance", "internship", "apprenticeship", "volunteer"],
+          "description": "Employment type."
+        },
+        "startDate": { "$ref": "#/$defs/date" },
+        "endDate": { "$ref": "#/$defs/date", "description": "End date. Omit for a current position." },
+        "current": { "type": "boolean", "description": "True if this is the developer's current position." },
+        "linkedData": { "$ref": "#/$defs/linkedData" }
+      }
+    },
+
+    "educationEntry": {
+      "type": "object",
+      "description": "An education or training entry.",
+      "additionalProperties": true,
+      "required": ["institution"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Stable unique identifier for this entry." },
+        "institution": { "$ref": "#/$defs/nonEmptyString", "description": "School, university, or training provider." },
+        "credential": { "type": "string", "description": "Credential earned, e.g. \"B.Sc. Computer Science\", \"AWS Certified Developer\"." },
+        "field": { "type": "string", "description": "Field of study or training focus." },
+        "location": { "$ref": "#/$defs/location" },
+        "description": { "type": "string" },
+        "startDate": { "$ref": "#/$defs/date" },
+        "endDate": { "$ref": "#/$defs/date" },
+        "current": { "type": "boolean", "description": "True if currently enrolled or in progress." },
+        "linkedData": { "$ref": "#/$defs/linkedData" }
+      }
+    },
+
+    "connection": {
+      "type": "object",
+      "description": "A person the developer explicitly lists as a connection. Strictly opt-in; never inferred automatically.",
+      "additionalProperties": true,
+      "required": ["name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Stable unique identifier for this connection." },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "type": {
+          "enum": ["professional", "colleague", "mentor", "reference", "collaborator", "client", "other"],
+          "description": "Nature of the connection."
+        },
+        "organization": { "type": "string", "description": "Organization the person is associated with." },
+        "role": { "type": "string", "description": "The person's role or title." },
+        "email": { "$ref": "#/$defs/email" },
+        "platform": { "type": "string", "minLength": 1, "description": "Platform the handle is on, e.g. \"github\", \"linkedin\"." },
+        "handle": { "type": "string", "description": "Handle or username on the given platform." },
+        "url": { "$ref": "#/$defs/url", "description": "Direct URL to the person's public profile." },
+        "description": { "type": "string" },
+        "linkedData": { "$ref": "#/$defs/linkedData" }
+      }
+    }
+  }
+}

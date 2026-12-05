@@ -1,0 +1,40 @@
+# Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+**Deed**
+
+This license applies to the **Developer Career Profile (DCP) specification and
+schema** — the human-readable specification documents in `specification/` and the
+normative JSON Schema in `schema/`, together with the example and test documents
+that define the standard.
+
+You are free to:
+
+- **Share** — copy and redistribute the material in any medium or format.
+- **Adapt** — remix, transform, and build upon the material for any purpose,
+  even commercially.
+
+Under the following terms:
+
+- **Attribution** — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. You may do so in any reasonable
+  manner, but not in any way that suggests the licensor endorses you or your
+  use.
+
+**Full legal code:** The full text of the CC BY 4.0 license is available at:
+
+<https://creativecommons.org/licenses/by/4.0/legalcode>
+
+The human-readable deed is available at:
+
+<https://creativecommons.org/licenses/by/4.0/>
+
+---
+
+The CC BY 4.0 license does **not** apply to the implementation code in `sdk/`
+(SDKs, validators, tests, and tooling), which is licensed separately under the
+MIT License. See `LICENSE`.
+
+When this license applies to a specific file or directory, it is noted in the
+file or in the repository documentation. The separation between the standard
+(specification/schema, CC BY 4.0) and its implementations (code, MIT) is a
+deliberate licensing decision, documented in `README.md`.

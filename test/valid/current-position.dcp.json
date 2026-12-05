@@ -1,0 +1,12 @@
+{
+  "format": "dcp",
+  "version": "1.0.0",
+  "profile": { "name": "Current Role" },
+  "skills": [],
+  "projects": [],
+  "experience": [
+    { "id": "e1", "role": "Engineer", "organization": "Acme", "startDate": "2023-01-01", "current": true }
+  ],
+  "education": [],
+  "connections": []
+}

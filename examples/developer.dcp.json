@@ -1,0 +1,100 @@
+{
+  "format": "dcp",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-20T09:30:00Z",
+  "profile": {
+    "name": "Grace Hopper",
+    "headline": "Backend engineer focused on reliable distributed systems",
+    "biography": "Software engineer with experience building and operating backend services and data pipelines. Enjoys working on correctness, observability, and pragmatic engineering process.",
+    "location": {
+      "city": "London",
+      "region": "England",
+      "country": "GB",
+      "timezone": "Europe/London"
+    },
+    "domains": ["distributed systems", "backend", "data pipelines"],
+    "languages": ["English"],
+    "contact": {
+      "email": "grace@example.com",
+      "links": [
+        { "platform": "github", "url": "https://github.com/grace" }
+      ]
+    },
+    "links": [
+      { "platform": "website", "url": "https://grace.example.com", "label": "Personal site" }
+    ]
+  },
+  "skills": [
+    {
+      "id": "skill-go",
+      "name": "Go",
+      "category": "language",
+      "level": "advanced",
+      "years": 6,
+      "technologies": ["net/http", "gorilla/mux"]
+    },
+    {
+      "id": "skill-postgres",
+      "name": "PostgreSQL",
+      "category": "database",
+      "level": "intermediate",
+      "years": 4
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-ledger",
+      "name": "Ledger Service",
+      "description": "A multi-tenant double-entry ledger service with per-tenant isolation and audit logging.",
+      "technologies": ["Go", "PostgreSQL", "gRPC"],
+      "category": "web",
+      "role": "owner",
+      "startDate": "2024-03-01",
+      "status": "active",
+      "featured": true,
+      "repository": {
+        "url": "https://github.com/grace/ledger",
+        "provider": "github"
+      },
+      "demo": "https://ledger.example.com"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-acme",
+      "role": "Senior Software Engineer",
+      "organization": "Acme Systems",
+      "location": { "city": "London", "country": "GB" },
+      "description": "Lead engineer on the payments platform.",
+      "highlights": [
+        "Reduced p99 latency by 40% by re-architecting the queue layer",
+        "Introduced contract testing across 9 services"
+      ],
+      "technologies": ["Go", "Kubernetes", "PostgreSQL"],
+      "type": "full-time",
+      "startDate": "2022-06-01",
+      "current": true
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-ug",
+      "institution": "University of Example",
+      "credential": "B.Sc. Computer Science",
+      "field": "Computer Science",
+      "startDate": "2014-09-01",
+      "endDate": "2017-06-30"
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn-1",
+      "name": "Alan Turing",
+      "type": "colleague",
+      "organization": "Acme Systems",
+      "role": "Staff Engineer",
+      "platform": "github",
+      "handle": "alan"
+    }
+  ]
+}

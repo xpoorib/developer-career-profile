@@ -1,0 +1,10 @@
+{
+  "format": "dcp",
+  "version": "1.0.0",
+  "profile": { "name": "Ada Lovelace" },
+  "skills": [],
+  "projects": [{ "id": "p1", "name": "Demo", "demo": "not a url" }],
+  "experience": [],
+  "education": [],
+  "connections": []
+}

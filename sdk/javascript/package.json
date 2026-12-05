@@ -1,0 +1,19 @@
+{
+  "name": "dcp-sdk",
+  "version": "1.0.0",
+  "description": "Developer Career Profile (DCP) — dependency-free JavaScript reference SDK for the DCP open resume standard.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": ["resume", "standard", "json-schema", "developer", "portable"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
