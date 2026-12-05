@@ -1,0 +1,83 @@
+{
+  "$comment": "Corpus manifest consumed by the Python and JavaScript test suites. Paths are relative to the repository root. 'valid' documents must validate with no errors. Each 'invalid' entry must fail validation, optionally matching an expected error code and/or JSON path. 'syntax: true' means the file is intentionally malformed JSON.",
+  "valid": [
+    "examples/minimal.dcp.json",
+    "examples/developer.dcp.json",
+    "examples/fullstack.dcp.json",
+    "test/valid/empty-arrays.dcp.json",
+    "test/valid/with-extensions.dcp.json",
+    "test/valid/newer-minor.dcp.json",
+    "test/valid/current-position.dcp.json",
+    "test/valid/github-synced.dcp.json"
+  ],
+  "invalid": [
+    {
+      "file": "test/invalid/not-json.dcp.json",
+      "syntax": true
+    },
+    {
+      "file": "test/invalid/missing-format.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/bad-version.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/unsupported-major.dcp.json",
+      "code": "VERSION"
+    },
+    {
+      "file": "test/invalid/missing-profile-name.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/missing-required-section.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/wrong-type-skills.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/invalid-skill-level.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/invalid-url.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/invalid-email.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/duplicate-project-id.dcp.json",
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "file": "test/invalid/invalid-date-range.dcp.json",
+      "code": "DATE_RANGE"
+    },
+    {
+      "file": "test/invalid/invalid-date-format.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/linked-data-missing-fields.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/root-not-object.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/invalid-date-time.dcp.json",
+      "code": "SCHEMA"
+    },
+    {
+      "file": "test/invalid/invalid-const.dcp.json",
+      "code": "SCHEMA"
+    }
+  ]
+}

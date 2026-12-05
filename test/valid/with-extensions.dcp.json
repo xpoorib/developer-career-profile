@@ -1,0 +1,11 @@
+{
+  "format": "dcp",
+  "version": "1.0.0",
+  "availability": "open-to-work",
+  "profile": { "name": "Extension Demo", "x-badge": "member" },
+  "skills": [],
+  "projects": [{ "id": "p1", "name": "Project", "x-internal-code": "PRJ-1" }],
+  "experience": [],
+  "education": [],
+  "connections": []
+}

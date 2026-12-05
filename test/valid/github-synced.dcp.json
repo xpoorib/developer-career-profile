@@ -1,0 +1,24 @@
+{
+  "format": "dcp",
+  "version": "1.0.0",
+  "profile": { "name": "Synced Profile" },
+  "skills": [],
+  "projects": [
+    {
+      "id": "alice/demo",
+      "name": "demo",
+      "description": "A demo project synchronized from GitHub.",
+      "repository": { "url": "https://github.com/alice/demo", "provider": "github", "id": "alice/demo" },
+      "linkedData": {
+        "provider": "github",
+        "source": "https://github.com/alice/demo",
+        "retrievedAt": "2026-12-01T08:00:00Z",
+        "status": "synced"
+      },
+      "metrics": { "stars": 12, "forks": 1, "language": "Go" }
+    }
+  ],
+  "experience": [],
+  "education": [],
+  "connections": []
+}

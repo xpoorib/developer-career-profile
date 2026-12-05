@@ -1,0 +1,173 @@
+{
+  "format": "dcp",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-01T18:45:00Z",
+  "availability": "open-to-work",
+  "profile": {
+    "name": "Alan Kay",
+    "headline": "Full-stack engineer and open-source maintainer",
+    "image": "https://example.com/avatars/alan.png",
+    "biography": "Full-stack engineer with a focus on web platforms, developer tooling, and open-source communities. Maintains several popular libraries and enjoys mentoring.",
+    "location": {
+      "city": "Bristol",
+      "region": "England",
+      "country": "GB",
+      "timezone": "Europe/London",
+      "latitude": 51.4545,
+      "longitude": -2.5879
+    },
+    "domains": ["web", "developer tooling", "open source", "frontend"],
+    "languages": ["English", "French"],
+    "contact": {
+      "email": "alan@example.com",
+      "phone": "+447700900123",
+      "links": [
+        { "platform": "github", "url": "https://github.com/alan" },
+        { "platform": "mastodon", "url": "https://fosstodon.org/@alan" }
+      ]
+    },
+    "links": [
+      { "platform": "website", "url": "https://alan.example.com", "label": "Personal site" },
+      { "platform": "linkedin", "url": "https://www.linkedin.com/in/alan", "label": "LinkedIn" }
+    ]
+  },
+  "skills": [
+    {
+      "id": "skill-typescript",
+      "name": "TypeScript",
+      "category": "language",
+      "level": "expert",
+      "years": 8,
+      "technologies": ["React", "Node.js", "tRPC"],
+      "verified": true,
+      "verification": {
+        "method": "peer-review",
+        "verifiedAt": "2026-09-10T00:00:00Z",
+        "verifiedBy": "open-source-community"
+      }
+    },
+    {
+      "id": "skill-react",
+      "name": "React",
+      "category": "framework",
+      "level": "advanced",
+      "years": 7,
+      "technologies": ["React", "Vite"]
+    },
+    {
+      "id": "skill-python",
+      "name": "Python",
+      "category": "language",
+      "level": "intermediate",
+      "years": 5
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-dcp-viewer",
+      "name": "DCP Viewer",
+      "description": "A reference renderer that displays DCP profiles and exports them to HTML and PDF.",
+      "technologies": ["TypeScript", "React"],
+      "category": "tooling",
+      "role": "owner",
+      "startDate": "2025-01-15",
+      "endDate": "2025-08-01",
+      "status": "completed",
+      "featured": true,
+      "repository": {
+        "url": "https://github.com/alan/dcp-viewer",
+        "provider": "github",
+        "id": "alan/dcp-viewer"
+      },
+      "demo": "https://viewer.example.com",
+      "documentation": "https://docs.example.com/dcp-viewer",
+      "linkedData": {
+        "provider": "github",
+        "source": "https://github.com/alan/dcp-viewer",
+        "retrievedAt": "2026-12-01T08:00:00Z",
+        "status": "synced",
+        "etag": "W/\"dcp-viewer-42\""
+      },
+      "metrics": {
+        "stars": 1280,
+        "forks": 96,
+        "openIssues": 4,
+        "language": "TypeScript",
+        "updatedAt": "2026-11-28T10:00:00Z"
+      }
+    },
+    {
+      "id": "project-cli",
+      "name": "dcp-cli",
+      "description": "A command-line tool to validate and inspect DCP documents.",
+      "technologies": ["Go"],
+      "category": "cli",
+      "role": "maintainer",
+      "startDate": "2025-09-01",
+      "status": "active",
+      "featured": false,
+      "repository": {
+        "url": "https://github.com/alan/dcp-cli",
+        "provider": "github",
+        "id": "alan/dcp-cli"
+      }
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-current",
+      "role": "Senior Full-Stack Engineer",
+      "organization": "Northwind Labs",
+      "location": { "city": "Bristol", "country": "GB" },
+      "description": "Build and lead the web platform team.",
+      "highlights": [
+        "Shipped a design-system used across 12 product surfaces",
+        "Drove a 30% reduction in bundle size"
+      ],
+      "technologies": ["TypeScript", "React", "Node.js", "PostgreSQL"],
+      "type": "full-time",
+      "startDate": "2021-04-01",
+      "current": true
+    },
+    {
+      "id": "exp-prev",
+      "role": "Software Engineer",
+      "organization": "Isomorphic Inc.",
+      "description": "Full-stack engineer on the core product.",
+      "technologies": ["JavaScript", "Python"],
+      "type": "full-time",
+      "startDate": "2018-01-01",
+      "endDate": "2021-03-31"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-msc",
+      "institution": "University of Example",
+      "credential": "M.Sc. Computer Science",
+      "field": "Distributed Systems",
+      "startDate": "2016-09-01",
+      "endDate": "2018-06-30"
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn-1",
+      "name": "Grace Hopper",
+      "type": "mentor",
+      "organization": "Acme Systems",
+      "role": "Staff Engineer",
+      "platform": "github",
+      "handle": "grace",
+      "url": "https://github.com/grace"
+    },
+    {
+      "id": "conn-2",
+      "name": "Katherine Johnson",
+      "type": "collaborator",
+      "organization": "Northwind Labs",
+      "role": "Engineering Manager",
+      "email": "katherine@example.com"
+    }
+  ]
+}

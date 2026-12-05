@@ -1,0 +1,10 @@
+{
+  "format": "dcp",
+  "version": "1.0.0",
+  "profile": { "name": "Ada Lovelace" },
+  "skills": [{ "name": "Go", "category": "language", "level": "ninja" }],
+  "projects": [],
+  "experience": [],
+  "education": [],
+  "connections": []
+}
